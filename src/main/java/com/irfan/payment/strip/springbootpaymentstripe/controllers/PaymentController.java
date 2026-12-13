@@ -1,6 +1,6 @@
 package com.irfan.payment.strip.springbootpaymentstripe.controllers;
 
-import com.irfan.payment.strip.springbootpaymentstripe.dtos.PaymentResponse;
+import com.irfan.payment.strip.springbootpaymentstripe.dto.PaymentResponse;
 import com.irfan.payment.strip.springbootpaymentstripe.services.PaymentService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
