@@ -1,8 +1,8 @@
 package com.irfan.payment.strip.springbootpaymentstripe.services;
 
-import com.irfan.payment.strip.springbootpaymentstripe.dtos.OrderRequest;
-import com.irfan.payment.strip.springbootpaymentstripe.dtos.PaymentResponse;
-import com.irfan.payment.strip.springbootpaymentstripe.dtos.PaymentSummary;
+import com.irfan.payment.strip.springbootpaymentstripe.dto.OrderRequest;
+import com.irfan.payment.strip.springbootpaymentstripe.dto.PaymentResponse;
+import com.irfan.payment.strip.springbootpaymentstripe.dto.PaymentSummary;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
