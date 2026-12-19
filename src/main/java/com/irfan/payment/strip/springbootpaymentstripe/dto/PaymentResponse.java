@@ -30,5 +30,6 @@ public class PaymentResponse {
     private String lastGateway;
     private String lastGatewayTransactionId;
     private Instant lastTransactionCreatedAt;
+    private PaymentSummary lastTransactionSummary;
 
 }

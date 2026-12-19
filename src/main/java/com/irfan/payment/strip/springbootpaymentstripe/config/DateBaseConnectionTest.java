@@ -12,6 +12,8 @@ import javax.sql.DataSource;
 @Slf4j
 public class DateBaseConnectionTest implements CommandLineRunner {
     private final DataSource dataSource;
+//    @Value("${STRIPE_RESTRICTED_KEY}")
+    private String stripeApiKey;
 
     @Override
     public void run(String... args) throws Exception {
@@ -19,10 +21,12 @@ public class DateBaseConnectionTest implements CommandLineRunner {
             log.info("Database connection successful: {}", connection.getMetaData().getURL());
             log.info("Database connection Catalog: {}", connection.getCatalog());
             System.out.println("Database connection successful: " + connection.getMetaData().getURL());
+            System.out.println("Stripe Api keys: " + System.getenv("STRIPE_API_KEY_SAND_BOX"));
+            System.out.println("Stripe Api keys: " + System.getenv("STRIPE_RESTRICTED_KEY"));
+            System.out.println("Stripe Api keys: " + stripeApiKey);
         } catch (Exception e) {
             System.err.println("Database connection failed: " + e.getMessage());
             throw e;
         }
-
     }
 }
