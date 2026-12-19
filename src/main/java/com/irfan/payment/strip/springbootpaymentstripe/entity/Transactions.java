@@ -1,15 +1,23 @@
 package com.irfan.payment.strip.springbootpaymentstripe.entity;
 
+import com.irfan.payment.strip.springbootpaymentstripe.dto.PaymentStatus;
 import jakarta.persistence.*;
+import lombok.AllArgsConstructor;
+import lombok.Builder;
+import lombok.Data;
+import lombok.NoArgsConstructor;
 import org.springframework.data.annotation.CreatedDate;
 import org.springframework.data.annotation.LastModifiedDate;
 
-import java.time.Instant;
 import java.time.LocalDateTime;
 import java.util.UUID;
 
 @Entity
 @Table(name = "TRANSACTIONS")
+@Data
+@Builder
+@AllArgsConstructor
+@NoArgsConstructor
 public class Transactions {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -27,7 +35,8 @@ public class Transactions {
     @Column(name = "GATEWAY")
     private String gateway;
     @Column(name = "STATUS")
-    private String status;
+    @Enumerated(EnumType.STRING)
+    private PaymentStatus status;
     @Column(name = "CREATED_AT")
     @CreatedDate
     private LocalDateTime createdAt;

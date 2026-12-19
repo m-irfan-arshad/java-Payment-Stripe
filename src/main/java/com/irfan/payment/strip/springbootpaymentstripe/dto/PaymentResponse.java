@@ -5,6 +5,7 @@ import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
+import java.math.BigDecimal;
 import java.time.Instant;
 
 @Data
@@ -19,9 +20,9 @@ public class PaymentResponse {
     private String  message;
     private Long orderId;
     private String productDesc;
-    private Long amount;
+    private BigDecimal amount;
     private String currency;
-    private String status;
+    private PaymentStatus status;
     private String paymentUuid;
 
     // latest transaction info

@@ -5,25 +5,43 @@ import com.irfan.payment.strip.springbootpaymentstripe.dto.PaymentResponse;
 import com.irfan.payment.strip.springbootpaymentstripe.dto.PaymentSummary;
 import lombok.RequiredArgsConstructor;
 import org.springframework.beans.factory.annotation.Qualifier;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
 
-@Service
+@Service("IdempotentStripeService")
 @RequiredArgsConstructor
-@Qualifier("IdempotentStripeService")
 public class IdempotentStripeService implements PaymentService {
     private final PaymentService paymentService;
+    private final IdempotencyService idempotencyService;
+    @Value("${app.idempotency-key.ttl-seconds:86400}")
+    private long idempotencyTtlSeconds;
 
 
     @Override
     public PaymentResponse createPayment(OrderRequest request, String idempotencyKey) {
-        return null;
+        try {
+            PaymentResponse cachedResponse = idempotencyService.getResponse(idempotencyKey);
+            if (cachedResponse != null) {
+                return cachedResponse;
+            }
+
+            PaymentResponse response = paymentService.createPayment(request, idempotencyKey);
+            idempotencyService.storeResponse(idempotencyKey, response, java.time.Duration.ofSeconds(idempotencyTtlSeconds));
+            return response;
+        } catch (Exception e) {
+            throw new RuntimeException("Error handling idempotent payment request", e);
+        }
     }
 
     @Override
     public String createCheckoutSession(OrderRequest request, String idempotencyKey, String baseUrl) {
+        if(idempotencyKey == null || idempotencyKey.isBlank()) {
+            paymentService.createCheckoutSession(request, idempotencyKey, baseUrl);
+        }
         return "";
+
     }
 
     @Override

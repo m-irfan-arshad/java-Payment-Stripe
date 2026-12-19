@@ -1,13 +1,15 @@
 package com.irfan.payment.strip.springbootpaymentstripe.entity;
 
+import com.irfan.payment.strip.springbootpaymentstripe.dto.PaymentStatus;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
+import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 import org.springframework.data.annotation.CreatedDate;
 import org.springframework.data.annotation.LastModifiedDate;
 
-import java.time.Instant;
+import java.math.BigDecimal;
 import java.time.LocalDateTime;
 import java.util.UUID;
 
@@ -16,6 +18,7 @@ import java.util.UUID;
 @Data
 @NoArgsConstructor
 @AllArgsConstructor
+@Builder
 public class Payment {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -23,14 +26,15 @@ public class Payment {
 
     @Column(name = "UUID", unique = true, nullable = false)
     private String uuid;
-    @Column(name = "AMOUNT")
-    private Long amount;
+    @Column(name = "AMOUNT", nullable = false, precision = 19, scale = 2)
+    private BigDecimal amount;
     @Column(name = "CURRENCY")
     private String currency;
     @Column(name = "DESCRIPTION")
     private String description;
     @Column(name = "STATUS")
-    private String status;
+    @Enumerated(EnumType.STRING)
+    private PaymentStatus status;
     @Column(name = "CREATED_AT")
     @CreatedDate
     private LocalDateTime createdAt;

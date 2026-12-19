@@ -5,6 +5,7 @@ import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
+import java.math.BigDecimal;
 import java.time.Instant;
 import java.time.LocalDateTime;
 
@@ -15,9 +16,9 @@ import java.time.LocalDateTime;
 public class PaymentSummary {
 
     private String uuid;
-    private Long amount;
+    private BigDecimal amount;
     private String currency;
-    private String status;
+    private PaymentStatus status;
     private LocalDateTime createdAt;
     private LocalDateTime updatedAt;
 
